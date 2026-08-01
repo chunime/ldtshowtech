@@ -1,0 +1,51 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Quản lý Liên hệ</h1>
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ngày gửi</th>
+                <th>Tên người gửi</th>
+                <th>Số điện thoại</th>
+                <th>Nội dung</th>
+                <th>Trạng thái</th>
+                <th width="150">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (contacts.length > 0) { %>
+                <% contacts.forEach(contact => { %>
+                    <tr style="<%= contact.is_read == 0 ? 'font-weight: bold; background-color: #f3f4f6;' : '' %>">
+                        <td><%= new Date(contact.created_at).toLocaleString('vi-VN') %></td>
+                        <td><%= contact.name %></td>
+                        <td><%= contact.phone %></td>
+                        <td style="max-width: 300px; word-wrap: break-word;"><%= contact.message %></td>
+                        <td>
+                            <% if (contact.is_read == 0) { %>
+                                <span style="color: #ef4444; font-weight: bold;">Chưa đọc</span>
+                            <% } else { %>
+                                <span style="color: #10b981;">Đã đọc</span>
+                            <% } %>
+                        </td>
+                        <td>
+                            <% if (contact.is_read == 0) { %>
+                                <a href="/ldt-panel/contacts/read/<%= contact.id %>" class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-right: 5px;">Đã đọc</a>
+                            <% } %>
+                            <a href="/ldt-panel/contacts/delete/<%= contact.id %>" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="return confirm('Bạn có chắc chắn muốn xóa liên hệ này?')">Xóa</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="6" style="text-align: center;">Chưa có liên hệ nào</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin-footer') %>

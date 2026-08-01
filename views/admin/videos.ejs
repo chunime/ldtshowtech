@@ -1,0 +1,53 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Video Hoạt Động</h1>
+</div>
+
+<div class="card" style="margin-bottom: 30px;">
+    <h3>Thêm Video YouTube mới</h3>
+    <form action="/ldt-panel/videos/add" method="POST" style="margin-top: 15px;">
+        <div class="form-group">
+            <label>Tiêu đề Video</label>
+            <input type="text" name="title" class="form-control" required placeholder="Nhập tiêu đề...">
+        </div>
+        <div class="form-group">
+            <label>Link YouTube</label>
+            <input type="text" name="youtube_link" class="form-control" required placeholder="VD: https://www.youtube.com/watch?v=...">
+        </div>
+        <button type="submit" class="btn btn-primary">Thêm Video</button>
+    </form>
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tiêu đề</th>
+                <th>Link</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if(videos && videos.length > 0) { %>
+                <% videos.forEach(vid => { %>
+                    <tr>
+                        <td><%= vid.id %></td>
+                        <td><%= vid.title %></td>
+                        <td><a href="<%= vid.youtube_link %>" target="_blank"><%= vid.youtube_link %></a></td>
+                        <td>
+                            <a href="/ldt-panel/videos/delete/<%= vid.id %>" class="btn btn-danger" onclick="return confirm('Xóa video này?')">Xóa</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="4" style="text-align: center;">Chưa có video nào.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin-footer') %>

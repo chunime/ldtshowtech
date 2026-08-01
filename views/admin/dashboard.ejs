@@ -1,0 +1,22 @@
+<%- include('../partials/admin-header') %>
+
+<h1 style="margin-bottom: 20px;">Tổng quan</h1>
+
+<div style="display: flex; gap: 20px;">
+    <div class="card" style="flex: 1;">
+        <h3 style="color: var(--text-muted); margin-bottom: 10px;">Tổng số Dịch vụ</h3>
+        <div style="font-size: 2rem; font-weight: 700; color: var(--primary);"><%= serviceCount %></div>
+    </div>
+    
+    <div class="card" style="flex: 1;">
+        <h3 style="color: var(--text-muted); margin-bottom: 10px;">Tổng số Tin tức</h3>
+        <div style="font-size: 2rem; font-weight: 700; color: var(--primary);"><%= newsCount %></div>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <h2>Chào mừng đến với Bảng điều khiển</h2>
+    <p>Chọn các mục menu bên trái để quản lý nội dung website của bạn.</p>
+</div>
+
+<%- include('../partials/admin-footer') %>

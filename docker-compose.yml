@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  ldtshowtech:
+    build: .
+    container_name: ldtshowtech_app
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./db:/app/db
+      - ./public/uploads:/app/public/uploads
+    environment:
+      - PORT=3000
+      - SESSION_SECRET=${SESSION_SECRET:-ldtshowtech_secret_key_123}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admintv}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-vttTA123@$}

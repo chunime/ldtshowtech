@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+    <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 20px;">Dịch vụ của chúng tôi</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem;">Khám phá các giải pháp nghe nhìn đẳng cấp thế giới</p>
+</div>
+
+<section class="section">
+    <div class="grid">
+        <% if (services.length > 0) { %>
+            <% services.forEach(service => { %>
+                <div class="glass-card" onclick="window.location.href='/services/<%= service.id %>'">
+                    <% if(service.image) { %>
+                        <img src="<%= service.image %>" alt="<%= service.title %>">
+                    <% } else { %>
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&q=80" alt="Placeholder">
+                    <% } %>
+                    <h3><%= service.title %></h3>
+                    <p style="color: var(--primary-light); margin-bottom: 10px;"><%= service.category %></p>
+                    <p><%= service.description %></p>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p style="text-align: center; grid-column: 1/-1;">Chưa có dịch vụ nào.</p>
+        <% } %>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

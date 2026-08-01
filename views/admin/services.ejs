@@ -1,0 +1,50 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Quản lý Dịch vụ</h1>
+    <a href="/ldt-panel/services/add" class="btn btn-primary">Thêm Dịch vụ mới</a>
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Hình ảnh</th>
+                <th>Tiêu đề</th>
+                <th>Danh mục</th>
+                <th>Nổi bật</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% services.forEach(service => { %>
+                <tr>
+                    <td><%= service.id %></td>
+                    <td>
+                        <% if(service.image) { %>
+                            <img src="<%= service.image %>" alt="img" style="height: 50px; border-radius: 4px;">
+                        <% } else { %>
+                            <span>Không có ảnh</span>
+                        <% } %>
+                    </td>
+                    <td><%= service.title %></td>
+                    <td><%= service.category %></td>
+                    <td>
+                        <% if(service.is_featured) { %>
+                            <span style="color: #10b981; font-weight: bold;">⭐ Có</span>
+                        <% } else { %>
+                            <span style="color: #6b7280;">Không</span>
+                        <% } %>
+                    </td>
+                    <td>
+                        <a href="/ldt-panel/services/edit/<%= service.id %>" class="btn btn-primary" style="background-color: #3b82f6; margin-right: 5px;">Sửa</a>
+                        <a href="/ldt-panel/services/delete/<%= service.id %>" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin-footer') %>

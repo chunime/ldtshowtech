@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="page-header" style="padding-bottom: 40px;">
+    <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 15px;"><%= news.title %></h1>
+    <% if(news.is_highlight) { %>
+        <span style="display: inline-block; padding: 5px 15px; background: var(--primary); border-radius: 20px; font-size: 0.9rem;">Dự án Nổi bật</span>
+    <% } %>
+</div>
+
+<section class="detail-content">
+    <% if(news.image) { %>
+        <img src="<%= news.image %>" alt="<%= news.title %>">
+    <% } %>
+    
+    <div style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8;">
+        <!-- Render nội dung -->
+        <%- news.content %>
+    </div>
+    
+    <div style="margin-top: 50px; text-align: center;">
+        <a href="/news" class="btn-primary" style="background: transparent; border: 2px solid var(--text-muted);">Quay lại Tin tức</a>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

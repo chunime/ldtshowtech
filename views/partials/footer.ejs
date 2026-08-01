@@ -1,0 +1,100 @@
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>LDT SHOWTECH</h4>
+                <p>Chúng tôi cung cấp các giải pháp âm thanh, ánh sáng và video chuyên nghiệp cho mọi sự kiện của bạn.</p>
+                <div style="display: flex; gap: 15px; margin-top: 15px;">
+                    <a href="<%= config.facebook_link || 'https://www.facebook.com/ldtshowtech' %>" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #3b5998; color: white;">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/></svg>
+                    </a>
+                    <a href="<%= config.youtube_link || '#' %>" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #ff0000; color: white;">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M21.582 6.186a2.684 2.684 0 0 0-1.884-1.884C18.036 4 12 4 12 4s-6.036 0-7.698.302a2.684 2.684 0 0 0-1.884 1.884C2 7.848 2 12 2 12s0 4.152.302 5.814a2.684 2.684 0 0 0 1.884 1.884C6.036 20 12 20 12 20s6.036 0 7.698-.302a2.684 2.684 0 0 0 1.884-1.884C22 16.152 22 12 22 12s0-4.152-.418-5.814zM9.803 15.469V8.531L15.803 12l-6 3.469z"/></svg>
+                    </a>
+                    <a href="<%= config.zalo_link || 'https://zalo.me/0987654321' %>" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #0068FF; color: white;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo" style="width: 20px; height: 20px;">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Văn phòng chính</h4>
+                <p><%= config.office_address || '18 ngõ 24 Võ Chí Công Tây Hồ' %></p>
+                <p>Tel: <%= config.phone_number || '0987.654.321' %></p>
+                <p>Email: <%= config.contact_email || 'contact@ldtshowtech.com' %></p>
+            </div>
+            <div class="footer-col">
+                <h4>Liên kết</h4>
+                <ul>
+                    <li><a href="/#about">Về chúng tôi</a></li>
+                    <li><a href="/services">Dịch vụ</a></li>
+                    <li><a href="/news">Tin tức</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LDT ShowTech. Đã bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-contact">
+        <a href="tel:<%= config.phone_number ? config.phone_number.replace(/\./g, '').replace(/ /g, '') : '0987654321' %>" class="float-btn phone-btn">
+            <div class="ripple-bg"></div>
+            <svg viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+        </a>
+        <a href="<%= config.zalo_link || 'https://zalo.me/0987654321' %>" class="float-btn zalo-btn" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo">
+        </a>
+    </div>
+
+    <script>
+        // Hiệu ứng đổi màu navbar khi scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(0, 0, 0, 0.95)';
+                nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
+            } else {
+                nav.style.background = 'rgba(0, 0, 0, 0.6)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Hiệu ứng Fade In Up khi scroll tới
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Nếu chỉ muốn hiệu ứng chạy 1 lần thì bỏ comment dòng dưới
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1, // Trigger khi element hiện 10%
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+
+        // Xử lý Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        if(menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+        }
+    </script>
+
+    <% if (config.custom_script) { %>
+        <%- config.custom_script %>
+    <% } %>
+</body>
+</html>

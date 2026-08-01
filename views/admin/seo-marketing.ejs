@@ -1,0 +1,70 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>SEO - Marketing</h1>
+</div>
+
+<div class="card">
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div style="background-color: #d1fae5; color: #065f46; padding: 10px; margin-bottom: 15px; border-radius: 5px;">
+            Đã lưu cấu hình thành công!
+        </div>
+    <% } %>
+    <form action="/ldt-panel/seo-marketing" method="POST">
+        <h3 style="margin-bottom: 20px;">SEO & Tìm kiếm Google</h3>
+        
+        <div class="form-group">
+            <label>Mô tả ngắn trang web (Meta Description)</label>
+            <textarea name="seo_description" class="form-control" rows="3" placeholder="Đoạn mô tả ngắn gọn về website sẽ hiển thị trên kết quả tìm kiếm Google..."><%= config.seo_description || 'LDT ShowTech - Chuyên cung cấp các giải pháp âm thanh, ánh sáng và thiết bị màn hình video chuyên nghiệp cho sự kiện, hội thảo, hội nghị và biểu diễn nghệ thuật.' %></textarea>
+            <small style="color: var(--text-muted);">* Tốt nhất nên từ 150 - 160 ký tự.</small>
+        </div>
+
+        <div class="form-group">
+            <label>Từ khóa (Meta Keywords)</label>
+            <input type="text" name="seo_keywords" class="form-control" value="<%= config.seo_keywords || 'âm thanh sự kiện, ánh sáng chuyên nghiệp, màn hình led, LDT ShowTech, tổ chức sự kiện, thiết bị sự kiện' %>" placeholder="Ví dụ: âm thanh sự kiện, ánh sáng, màn hình led...">
+            <small style="color: var(--text-muted);">* Các từ khóa cách nhau bởi dấu phẩy (,).</small>
+        </div>
+
+        <div class="form-group">
+            <label>Mã Google Ads / Analytics (Google Tag ID - VD: AW-123456789)</label>
+            <input type="text" name="google_ads_key" class="form-control" value="<%= config.google_ads_key || '' %>" placeholder="VD: AW-123456789 hoặc G-123456789">
+            <small style="color: var(--text-muted);">* Nhập mã để tích hợp chạy quảng cáo Google và theo dõi chuyển đổi.</small>
+        </div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #E5E7EB;">
+        <h3 style="margin-bottom: 20px;">Mạng xã hội & Khác</h3>
+
+        <div class="form-group">
+            <label>Link Facebook</label>
+            <input type="text" name="facebook_link" class="form-control" value="<%= config.facebook_link || 'https://www.facebook.com/ldtshowtech' %>">
+        </div>
+        
+        <div class="form-group">
+            <label>Mã Facebook Pixel (Tùy chọn - VD: 123456789012345)</label>
+            <input type="text" name="facebook_pixel" class="form-control" value="<%= config.facebook_pixel || '' %>" placeholder="Nhập mã Pixel ID để chạy quảng cáo Facebook">
+        </div>
+
+        <div class="form-group">
+            <label>Mã TikTok Pixel (Tùy chọn - VD: CQXXXXXXXXXXXXXX)</label>
+            <input type="text" name="tiktok_pixel" class="form-control" value="<%= config.tiktok_pixel || '' %>" placeholder="Nhập mã Pixel ID để chạy quảng cáo TikTok">
+        </div>
+
+        <div class="form-group">
+            <label>Mã Zalo Ads Pixel (Tùy chọn - VD: 123456789)</label>
+            <input type="text" name="zalo_pixel" class="form-control" value="<%= config.zalo_pixel || '' %>" placeholder="Nhập mã Zalo Pixel ID để chạy Zalo Ads">
+        </div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #E5E7EB;">
+        <h3 style="margin-bottom: 20px;">Mã nhúng tùy chỉnh (Chat Zalo, Tawk.to...)</h3>
+
+        <div class="form-group">
+            <label>Custom Scripts (Chèn vào Footer)</label>
+            <textarea name="custom_script" class="form-control" rows="5" placeholder="Dán các đoạn mã nhúng khung chat (Zalo OA, Tawk.to, v.v.) vào đây..."><%= config.custom_script || '' %></textarea>
+            <small style="color: var(--text-muted);">* Mã này sẽ được chèn vào trước thẻ đóng &lt;/body&gt; trên tất cả các trang.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+    </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

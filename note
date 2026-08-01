@@ -1,0 +1,52 @@
+1. Đổi đường dẫn Admin
+Để tăng cường bảo mật và tránh bị dò rỉ, tôi đã đổi toàn bộ đường dẫn quản trị từ /admin sang một đường dẫn ẩn danh là /ldt-panel.
+
+Link đăng nhập mới của bạn sẽ là: http://localhost:3000/ldt-panel/login hoặc http://ten-mien-cua-ban/ldt-panel/login.
+Tất cả các thao tác quản lý bên trong cũng đã được chuyển sang đường dẫn mới này.
+2. Tạo File Nén Triển Khai
+Tôi đã đóng gói toàn bộ mã nguồn của dự án hiện tại thành một file nén. Bạn có thể tìm thấy file này tại thư mục cha: e:\2023\Trung\LDTShowtech_deploy.zip
+
+3. Hướng Dẫn Triển Khai Lên Server Bằng Docker
+Do dự án sử dụng Node.js và SQLite, việc dùng Docker sẽ giúp triển khai cực kỳ nhanh và đồng bộ. Dưới đây là các bước để bạn cấu hình trên Server (hoặc VPS sử dụng aaPanel như bạn đã từng làm):
+
+Bước 1: Tải source code lên Server
+
+Mở aaPanel (hoặc phần mềm quản lý file của server), tạo một thư mục, ví dụ: /www/wwwroot/ldtshowtech
+Upload file LDTShowtech_deploy.zip vào thư mục này.
+Giải nén toàn bộ nội dung file zip ra thư mục.
+Bước 2: Viết file Dockerfile (Nếu chưa có) Bạn tạo một file tên là Dockerfile (không có đuôi) trong thư mục dự án trên server với nội dung sau:
+
+dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+# Cấp quyền đọc ghi cho database
+RUN chmod -R 777 ./db
+RUN chmod -R 777 ./public/uploads
+EXPOSE 3000
+CMD ["npm", "start"]
+Bước 3: Gõ lệnh Docker trên Server Mở Terminal/SSH trên server, di chuyển tới thư mục chứa mã nguồn:
+
+bash
+cd /www/wwwroot/ldtshowtech
+Sau đó chạy 2 lệnh sau để Build hình ảnh và Chạy container:
+
+Build Docker Image (Lệnh này sẽ tải Node.js và đóng gói code của bạn thành một "khuôn đúc" tên là ldt-web):
+bash
+docker build -t ldt-web .
+Chạy Docker Container (Lệnh này sẽ khởi chạy website từ "khuôn đúc" đó, ánh xạ port 3000 ra ngoài, và Mount 2 thư mục để đảm bảo khi khởi động lại server dữ liệu database và ảnh upload không bị mất):
+bash
+docker run -d \
+  --name ldt-web-container \
+  -p 3000:3000 \
+  -v $(pwd)/db:/app/db \
+  -v $(pwd)/public/uploads:/app/public/uploads \
+  --restart unless-stopped \
+  ldt-web
+Bước 4: Cấu hình Tên miền (Nginx/aaPanel)
+
+Bạn vào aaPanel tạo Website mới.
+Điền tên miền của bạn (ví dụ ldtshowtech.com).
+Thiết lập Reverse Proxy trỏ từ Tên miền về cổng 127.0.0.1:3000 là website sẽ chính thức hoạt động trên Internet!

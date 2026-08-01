@@ -1,0 +1,63 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Quản lý Danh mục Dịch vụ</h1>
+    <button class="btn btn-primary" onclick="document.getElementById('addForm').style.display='block'">Thêm Danh mục mới</button>
+</div>
+
+<div class="card" id="addForm" style="display: none; margin-bottom: 20px;">
+    <h3>Thêm Danh mục</h3>
+    <form action="/ldt-panel/categories/add" method="POST" style="display: flex; gap: 10px; margin-top: 15px;">
+        <input type="text" name="name" class="form-control" placeholder="Tên danh mục..." required style="flex: 1;">
+        <button type="submit" class="btn btn-primary">Lưu</button>
+        <button type="button" class="btn" style="background-color: var(--text-muted); color: white;" onclick="document.getElementById('addForm').style.display='none'">Hủy</button>
+    </form>
+</div>
+
+<% if (typeof success !== 'undefined' && success) { %>
+    <div style="background-color: #4CAF50; color: white; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+        <% if (success === 'add') { %> Đã thêm danh mục mới thành công! <% } %>
+        <% if (success === 'edit') { %> Đã cập nhật tên danh mục thành công! <% } %>
+        <% if (success === 'delete') { %> Đã xóa danh mục thành công! <% } %>
+    </div>
+    <script>
+        // Remove query string from url to prevent showing it again on refresh
+        window.history.replaceState({}, document.title, "/ldt-panel/categories");
+    </script>
+<% } %>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên danh mục</th>
+                <th style="width: 200px;">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (categories && categories.length > 0) { %>
+                <% categories.forEach(category => { %>
+                    <tr>
+                        <td><%= category.id %></td>
+                        <td>
+                            <form id="edit-form-<%= category.id %>" action="/ldt-panel/categories/edit/<%= category.id %>" method="POST" style="margin: 0;">
+                                <input type="text" name="name" value="<%= category.name %>" class="form-control" required style="width: 100%;">
+                            </form>
+                        </td>
+                        <td style="display: flex; gap: 10px; align-items: center; height: 100%;">
+                            <button type="submit" form="edit-form-<%= category.id %>" class="btn btn-primary" style="height: 42px; display: flex; align-items: center; justify-content: center;">Lưu</button>
+                            <a href="/ldt-panel/categories/delete/<%= category.id %>" class="btn btn-danger" style="height: 42px; display: flex; align-items: center; justify-content: center;" onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');">Xóa</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="3" style="text-align: center;">Chưa có danh mục nào.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin-footer') %>

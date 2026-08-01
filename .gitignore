@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+
+# Database files
+db/*.sqlite
+db/*.sqlite-journal
+db/*.db
+db/*.db-journal
+
+# Uploaded media
+public/uploads/
+
+# Deploy artifacts
+ldtshowtech_deploy.zip
+*.zip
+
+# Dev scratch files
+scratch/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

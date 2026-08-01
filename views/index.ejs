@@ -1,0 +1,652 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<header class="hero" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('<%= config.hero_image || '/images/hoatdong/CHU_9302.jpg' %>') center/cover; position: relative;">
+    <div class="hero-content">
+        <h1><%= config.hero_title || 'LDT ShowTech Offers You a Taste of What You Desire' %></h1>
+        <p><%= config.hero_subtitle || 'Từ triển lãm, hội thảo, hội nghị, ra mắt sản phẩm đến các buổi tiệc tối Gala. Chúng tôi cung cấp ý tưởng sáng tạo vô hạn với công nghệ tiên tiến nhất.' %></p>
+        <a href="/#about" class="btn-primary">Tìm hiểu thêm</a>
+    </div>
+</header>
+
+<!-- About Section -->
+<section id="about" class="section bg-dark-2" style="overflow: hidden;">
+    <div class="about-grid">
+        <div class="about-content fade-in-left">
+            <h2 class="section-title" style="text-align: left;"><%= config.about_title || 'Về Chúng Tôi' %></h2>
+            <% if (config.about_description) { 
+                const paragraphs = config.about_description.split('\n\n');
+                paragraphs.forEach((p, idx) => { %>
+                    <p style="<%= idx < paragraphs.length - 1 ? 'margin-bottom: 20px;' : '' %>"><%= p %></p>
+                <% });
+            } else { %>
+                <p style="margin-bottom: 20px;">LDT ShowTech được xây dựng trên một danh tiếng vững chắc về chuyên môn kỹ thuật từ nhiều dự án lớn mà chúng tôi đã hỗ trợ trong suốt những năm qua.</p>
+                <p>Chúng tôi mang đến góc nhìn độc đáo, sự hiểu biết sâu sắc cùng những điểm nhấn cá nhân, biến chúng tôi trở thành lựa chọn ưu tiên của khách hàng trong mọi lĩnh vực sự kiện, từ hội nghị, hội thảo đến biểu diễn nghệ thuật.</p>
+            <% } %>
+            <a href="/#contact" class="btn-primary" style="margin-top: 20px; display: inline-block;">Liên hệ ngay</a>
+        </div>
+        <div class="about-image fade-in-right">
+            <% if(typeof aboutImages !== 'undefined' && aboutImages.length > 0) { %>
+                <div class="about-slider" style="position: relative; width: 100%; padding-bottom: 70%; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(255, 184, 0, 0.1);">
+                    <% aboutImages.forEach((img, idx) => { %>
+                        <div class="slide <%= idx === 0 ? 'active' : '' %>" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('<%= img.image_url %>'); background-size: cover; background-position: center; opacity: <%= idx === 0 ? 1 : 0 %>; transition: opacity 1s ease-in-out;"></div>
+                    <% }) %>
+                </div>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        const slides = document.querySelectorAll('.about-slider .slide');
+                        if(slides.length > 1) {
+                            let current = 0;
+                            setInterval(() => {
+                                slides[current].style.opacity = '0';
+                                current = (current + 1) % slides.length;
+                                slides[current].style.opacity = '1';
+                            }, 3000);
+                        }
+                    });
+                </script>
+            <% } else { %>
+                <img src="/images/hoatdong/CHU_0196.jpg" alt="Về chúng tôi" style="width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(255, 184, 0, 0.1);">
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<!-- Partners Section -->
+<section id="partners" class="section bg-dark-1 fade-in-up" style="overflow: hidden;">
+    <h2 class="section-title">Khách Hàng & Đối Tác</h2>
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <% if(typeof partners !== 'undefined' && partners.length > 0) { %>
+                <% partners.forEach(partner => { %>
+                    <img src="/images/khach-hang/<%= partner %>" alt="Đối tác" style="height: 80px; object-fit: contain; filter: grayscale(100%); transition: 0.3s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(100%)'">
+                <% }) %>
+                <!-- Duplicate for seamless scroll -->
+                <% partners.forEach(partner => { %>
+                    <img src="/images/khach-hang/<%= partner %>" alt="Đối tác" style="height: 80px; object-fit: contain; filter: grayscale(100%); transition: 0.3s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(100%)'">
+                <% }) %>
+            <% } else { %>
+                <div class="partner-logo">SAMSUNG</div>
+                <div class="partner-logo">VINFAST</div>
+                <div class="partner-logo">VIETTEL</div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<style>
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 30px 0;
+}
+.marquee-content {
+    display: inline-flex;
+    gap: 80px;
+    align-items: center;
+    animation: marquee 25s linear infinite;
+}
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 40px)); /* -50% content minus half gap */ }
+}
+</style>
+
+<!-- Services Preview Section -->
+<section id="service" class="section bg-dark-3 fade-in-up">
+    <h2 class="section-title">Dịch vụ Nổi bật</h2>
+    <div class="grid">
+        <% if (services.length > 0) { %>
+            <% services.forEach((service, index) => { %>
+                <div class="glass-card fade-in-up" style="transition-delay: <%= (index % 3) * 0.2 %>s;" onclick="window.location.href='/services/<%= service.id %>'">
+                    <% if(service.image) { %>
+                        <img src="<%= service.image %>" alt="<%= service.title %>">
+                    <% } else { %>
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&q=80" alt="Placeholder">
+                    <% } %>
+                    <h3><%= service.title %></h3>
+                    <p style="color: var(--primary-light); margin-bottom: 10px;"><%= service.category %></p>
+                    <p><%= service.description %></p>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="glass-card fade-in-up" style="transition-delay: 0s;">
+                <img src="/images/hoatdong/CHU_0196.jpg" alt="Audio">
+                <h3>Âm thanh (Audio)</h3>
+                <p>Hệ thống âm thanh chuyên nghiệp cho mọi sự kiện.</p>
+            </div>
+            <div class="glass-card fade-in-up" style="transition-delay: 0.2s;">
+                <img src="/images/hoatdong/CHU_9439.jpg" alt="Lighting">
+                <h3>Ánh sáng (Lighting)</h3>
+                <p>Thiết kế ánh sáng ấn tượng và đẳng cấp.</p>
+            </div>
+            <div class="glass-card fade-in-up" style="transition-delay: 0.4s;">
+                <img src="/images/hoatdong/CHU_9913.jpg" alt="Video">
+                <h3>Màn hình Video</h3>
+                <p>Trình chiếu sắc nét với công nghệ màn hình LED tiên tiến.</p>
+            </div>
+        <% } %>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/services" class="btn-primary" style="background: transparent; border: 2px solid var(--primary);">Xem tất cả dịch vụ</a>
+    </div>
+</section>
+
+<!-- News Section -->
+<section id="news" class="section bg-dark-1 fade-in-up">
+    <h2 class="section-title">Tin tức & Sự kiện</h2>
+    <div class="news-acecook-layout">
+        <% if (newsList.length > 0) { %>
+            <div class="news-main">
+                <% const mainNews = newsList[0]; %>
+                <a href="/news/<%= mainNews.slug %>" class="news-card-main glass-card" style="padding: 0; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 15px;">
+                    <div class="news-img-wrapper">
+                        <img src="<%= mainNews.image || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80' %>" alt="<%= mainNews.title %>">
+                    </div>
+                    <div class="news-content-main">
+                        <span class="news-date" style="display: block; margin-bottom: 10px;"><%= new Date(mainNews.created_at).toLocaleDateString('vi-VN') %></span>
+                        <h3><%= mainNews.title %></h3>
+                        <p><%= mainNews.summary %></p>
+                        <span class="read-more">Xem chi tiết <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></span>
+                    </div>
+                </a>
+            </div>
+            <% if (newsList.length > 1) { %>
+                <div class="news-side">
+                    <% for(let i = 1; i < newsList.length; i++) { const sideNews = newsList[i]; %>
+                        <a href="/news/<%= sideNews.slug %>" class="news-card-side glass-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 15px;">
+                            <div class="news-side-img">
+                                <img src="<%= sideNews.image || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80' %>" alt="<%= sideNews.title %>">
+                            </div>
+                            <div class="news-side-content">
+                                <h4><%= sideNews.title %></h4>
+                                <span class="news-date" style="display: block; margin-top: 5px;"><%= new Date(sideNews.created_at).toLocaleDateString('vi-VN') %></span>
+                            </div>
+                        </a>
+                    <% } %>
+                </div>
+            <% } %>
+        <% } else { %>
+            <p style="text-align: center; width: 100%;">Chưa có bài viết nào.</p>
+        <% } %>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/news" class="btn-primary" style="background: transparent; border: 2px solid var(--primary);">Xem tất cả tin tức</a>
+    </div>
+</section>
+
+<style>
+.news-acecook-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+.news-main {
+    flex: 1 1 calc(50% - 15px);
+    display: flex;
+}
+.news-side {
+    flex: 1 1 calc(50% - 15px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.news-card-main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+.news-card-main:hover {
+    transform: translateY(-5px);
+}
+.news-card-main .news-img-wrapper {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+}
+.news-card-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.news-card-main:hover img {
+    transform: scale(1.05);
+}
+.news-content-main {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.news-content-main h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: var(--primary);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.news-content-main p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+    line-height: 1.6;
+}
+.read-more {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    margin-top: auto;
+}
+.news-card-side {
+    display: flex;
+    gap: 20px;
+    text-decoration: none;
+    color: inherit;
+    padding: 15px;
+    align-items: center;
+    transition: transform 0.3s;
+    flex: 1;
+}
+.news-card-side:hover {
+    transform: translateX(5px);
+}
+.news-side-img {
+    flex: 0 0 180px;
+    height: 130px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.news-side-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.news-card-side:hover img {
+    transform: scale(1.05);
+}
+.news-side-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.news-side-content h4 {
+    font-size: 1.1rem;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+    color: white;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.3s;
+}
+.news-card-side:hover h4 {
+    color: var(--primary);
+}
+.news-date {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+@media (max-width: 992px) {
+    .news-main {
+        flex: 1 1 100%;
+    }
+    .news-side {
+        flex: 1 1 100%;
+    }
+}
+@media (max-width: 768px) {
+    .news-card-main .news-img-wrapper {
+        height: 250px;
+    }
+    .news-content-main h3 {
+        font-size: 1.25rem;
+    }
+    .news-card-side {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .news-side-img {
+        width: 100%;
+        height: 200px;
+    }
+}
+</style>
+
+<!-- Videos Section -->
+<% if(typeof videos !== 'undefined' && videos.length > 0) { %>
+<section id="videos" class="section bg-dark-2 fade-in-up">
+    <h2 class="section-title">Video Hoạt Động</h2>
+    <style>
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid.single-video {
+                grid-template-columns: 1fr;
+                max-width: 50%;
+            }
+        }
+        
+        /* Slide trượt nếu số lượng nhiều */
+        .video-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 20px;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+        }
+        .video-slider::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+        .video-slider .video-item {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+        }
+        @media (min-width: 768px) {
+            .video-slider .video-item {
+                flex: 0 0 calc(50% - 15px);
+            }
+        }
+        @media (min-width: 1024px) {
+            .video-slider .video-item {
+                flex: 0 0 calc(33.3333% - 20px);
+            }
+        }
+        /* Style for dots */
+        .video-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .video-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .video-dots .dot.active {
+            background-color: var(--primary);
+            width: 30px;
+            border-radius: 5px;
+        }
+        .video-slider-wrapper {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .video-nav-prev, .video-nav-next {
+            position: absolute;
+            top: calc(50% - 20px);
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 1.2rem;
+            opacity: 0;
+        }
+        .video-slider-wrapper:hover .video-nav-prev,
+        .video-slider-wrapper:hover .video-nav-next {
+            opacity: 1;
+        }
+        .video-nav-prev:hover, .video-nav-next:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        .video-nav-prev {
+            left: -20px;
+        }
+        .video-nav-next {
+            right: -20px;
+        }
+        @media (max-width: 1250px) {
+            .video-nav-prev { left: 10px; }
+            .video-nav-next { right: 10px; }
+        }
+        @media (max-width: 768px) {
+            .video-nav-prev, .video-nav-next { display: none !important; }
+        }
+    </style>
+    <% const useSlider = videos.length > 2; %>
+    <div class="video-slider-wrapper">
+        <% if (useSlider) { %>
+            <div class="video-nav-prev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+            <div class="video-nav-next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+        <% } %>
+        <div class="<%= useSlider ? 'video-slider' : 'video-grid' %> <%= videos.length === 1 ? 'single-video' : '' %>" id="videoSlider" style="margin: 0; max-width: 100%;">
+            <% videos.forEach((vid, index) => { 
+            let vidId = '';
+            if (vid.youtube_link) {
+                const match = vid.youtube_link.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?\n]+)/);
+                if (match && match[1]) {
+                    vidId = match[1];
+                }
+            }
+        %>
+            <% if(vidId) { %>
+                <div class="<%= useSlider ? 'video-item' : '' %> glass-card fade-in-up" style="padding: 15px; transition-delay: <%= (index % 3) * 0.2 %>s;">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px;">
+                        <iframe src="https://www.youtube.com/embed/<%= vidId %>" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <h3 style="margin-top: 15px; font-size: 1.2rem; text-align: center;"><%= vid.title %></h3>
+                </div>
+            <% } %>
+        <% }) %>
+        </div>
+    </div>
+    
+    <% if (useSlider) { %>
+    <div class="video-dots" id="videoDots">
+        <% videos.forEach((vid, index) => { %>
+            <span class="dot <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>"></span>
+        <% }) %>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slider = document.getElementById('videoSlider');
+            const dots = document.querySelectorAll('#videoDots .dot');
+            if(!slider || dots.length === 0) return;
+
+            slider.addEventListener('scroll', () => {
+                let minDiff = Infinity;
+                let activeIndex = 0;
+                const children = slider.querySelectorAll('.video-item');
+                children.forEach((child, i) => {
+                    const diff = Math.abs((child.offsetLeft - slider.offsetLeft) - slider.scrollLeft);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        activeIndex = i;
+                    }
+                });
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === activeIndex);
+                });
+            });
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => {
+                    const children = slider.querySelectorAll('.video-item');
+                    if(children[i]) {
+                        slider.scrollTo({
+                            left: children[i].offsetLeft - slider.offsetLeft,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Kéo thả chuột để slide (Mouse drag to scroll)
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.style.scrollSnapType = 'none';
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.style.scrollSnapType = 'x mandatory';
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.style.scrollSnapType = 'x mandatory';
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 1.5;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+
+            // Arrow navigation
+            const prevBtn = document.querySelector('.video-nav-prev');
+            const nextBtn = document.querySelector('.video-nav-next');
+            if (prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', () => {
+                    const firstChild = slider.querySelector('.video-item');
+                    if(!firstChild) return;
+                    const itemWidth = firstChild.offsetWidth + parseInt(window.getComputedStyle(slider).gap || 0);
+                    slider.scrollBy({ left: -itemWidth, behavior: 'smooth' });
+                });
+                nextBtn.addEventListener('click', () => {
+                    const firstChild = slider.querySelector('.video-item');
+                    if(!firstChild) return;
+                    const itemWidth = firstChild.offsetWidth + parseInt(window.getComputedStyle(slider).gap || 0);
+                    slider.scrollBy({ left: itemWidth, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+    <% } %>
+</section>
+<% } %>
+
+<!-- Full-width Gallery Section -->
+<section class="full-width-gallery fade-in-up">
+    <style>
+        .gallery-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+        }
+        .gallery-container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+        .gallery-item {
+            flex: 0 0 100%; /* Mobile: 1 image */
+            scroll-snap-align: start;
+        }
+        @media (min-width: 768px) {
+            .gallery-item {
+                flex: 0 0 33.333%; /* Tablet: 3 images */
+            }
+        }
+        @media (min-width: 1024px) {
+            .gallery-item {
+                flex: 0 0 20%; /* Desktop: 5 images */
+            }
+        }
+    </style>
+    <div class="gallery-container">
+        <% if(typeof galleryImages !== 'undefined' && galleryImages.length > 0) { %>
+            <% galleryImages.forEach((img, idx) => { %>
+                <div class="gallery-item"><img src="<%= img.image_url %>" alt="Hoạt động <%= idx + 1 %>"></div>
+            <% }) %>
+        <% } %>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section id="contact" class="section bg-dark-4 fade-in-up">
+    <h2 class="section-title">Liên hệ với chúng tôi</h2>
+    <div class="contact-container">
+        <div class="contact-info">
+            <h3>Hãy cho chúng tôi biết về sự kiện của bạn!</h3>
+            <p>Chúng tôi luôn sẵn lòng lắng nghe và tư vấn các giải pháp thiết bị tối ưu nhất cho dự án của bạn.</p>
+            <p><strong style="color: var(--primary);">📍 Địa chỉ:</strong> <%= config.office_address || '18 ngõ 24 Võ Chí Công Tây Hồ' %></p>
+            <p><strong style="color: var(--primary);">📞 Điện thoại:</strong> <%= config.phone_number || '0987.654.321' %></p>
+            <p><strong style="color: var(--primary);">✉️ Email:</strong> <%= config.contact_email || 'contact@ldtshowtech.com' %></p>
+        </div>
+        <div class="contact-form">
+            <% if (typeof req !== 'undefined' && req.query.success) { %>
+                <div style="background-color: #4CAF50; color: white; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+                    Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.
+                </div>
+            <% } %>
+            <form action="/contact" method="POST">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Họ và tên của bạn" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Số điện thoại liên hệ" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="4" placeholder="Nội dung cần tư vấn..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="border-radius: 8px;">GỬI YÊU CẦU</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

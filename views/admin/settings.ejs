@@ -1,0 +1,105 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Cài đặt Trang chủ (Hero Section)</h1>
+</div>
+
+<div class="card">
+    <form action="/ldt-panel/settings" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Tiêu đề chính (Hero Title)</label>
+            <input type="text" name="hero_title" class="form-control" value="<%= config.hero_title || '' %>" required>
+        </div>
+        <div class="form-group">
+            <label>Mô tả phụ (Hero Subtitle)</label>
+            <textarea name="hero_subtitle" class="form-control" rows="3" required><%= config.hero_subtitle || '' %></textarea>
+        </div>
+
+
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #E5E7EB;">
+        <h3 style="margin-bottom: 20px;">Phần Về Chúng Tôi</h3>
+        
+        <div class="form-group">
+            <label>Tiêu đề (About Title)</label>
+            <input type="text" name="about_title" class="form-control" value="<%= config.about_title || 'Về Chúng Tôi' %>">
+        </div>
+
+        <div class="form-group">
+            <label>Nội dung mô tả (About Description)</label>
+            <textarea name="about_description" class="form-control" rows="6"><%= config.about_description || '' %></textarea>
+            <small style="color: var(--text-muted);">* Dùng 2 lần xuống dòng (Enter) để chia đoạn văn.</small>
+        </div>
+
+        <div class="form-group">
+            <label>Link Video YouTube (phần Về chúng tôi)</label>
+            <input type="text" name="about_video" class="form-control" value="<%= config.about_video || 'https://www.youtube.com/watch?v=Yu4dkMKsDBE' %>" placeholder="VD: https://www.youtube.com/watch?v=Yu4dkMKsDBE">
+        </div>
+        
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #E5E7EB;">
+        <h3 style="margin-bottom: 20px;">Thông tin Liên hệ</h3>
+        
+        <div class="form-group">
+            <label>Số điện thoại Hotline</label>
+            <input type="text" name="phone_number" class="form-control" value="<%= config.phone_number || '0987654321' %>">
+        </div>
+        
+        <div class="form-group">
+            <label>Link Zalo (VD: https://zalo.me/sdt)</label>
+            <input type="text" name="zalo_link" class="form-control" value="<%= config.zalo_link || 'https://zalo.me/0987654321' %>">
+        </div>
+        
+
+        
+        <div class="form-group">
+            <label>Link Youtube</label>
+            <input type="text" name="youtube_link" class="form-control" value="<%= config.youtube_link || '' %>">
+        </div>
+
+        <div class="form-group">
+            <label>Địa chỉ văn phòng</label>
+            <input type="text" name="office_address" class="form-control" value="<%= config.office_address || '18 ngõ 24 Võ Chí Công Tây Hồ' %>">
+        </div>
+        
+        <div class="form-group">
+            <label>Email liên hệ</label>
+            <input type="email" name="contact_email" class="form-control" value="<%= config.contact_email || 'contact@ldtshowtech.com' %>">
+        </div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #E5E7EB;">
+        <h3 style="margin-bottom: 20px;">Cấu Hình Email (Gửi Form Liên Hệ)</h3>
+
+        <div class="form-group">
+            <label>Email Gửi (Tài khoản Gmail hoặc Tên miền riêng)</label>
+            <input type="email" name="email_sender" class="form-control" value="<%= config.email_sender || '' %>" placeholder="VD: contact@ldtshowtech.com">
+        </div>
+
+        <div class="form-group">
+            <label>Mật khẩu (Mật khẩu email hoặc App Password nếu dùng Gmail)</label>
+            <input type="password" name="email_password" class="form-control" value="<%= config.email_password || '' %>" placeholder="Nhập mật khẩu">
+            <small style="color: var(--text-muted);">* Nếu dùng Gmail, bạn cần bật xác minh 2 bước và tạo mật khẩu ứng dụng (App Password).</small>
+        </div>
+
+        <div class="form-group">
+            <label>Email Nhận (Nhận thông báo khi có người liên hệ)</label>
+            <input type="email" name="email_receiver" class="form-control" value="<%= config.email_receiver || '' %>" placeholder="VD: admin@ldtshowtech.com">
+        </div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #E5E7EB;">
+        <h3 style="margin-bottom: 20px;">Hình ảnh</h3>
+
+        <div class="form-group">
+            <label>Ảnh nền (Hero Image)</label>
+            <% if(config.hero_image) { %>
+                <div style="margin-bottom: 10px;">
+                    <img src="<%= config.hero_image %>" style="max-height: 200px; border-radius: 8px;">
+                </div>
+            <% } %>
+            <input type="file" name="hero_image" class="form-control" accept="image/*">
+            <small style="color: var(--text-muted);">* Bỏ trống nếu không muốn thay đổi ảnh nền hiện tại.</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+    </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

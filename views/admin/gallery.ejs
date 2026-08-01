@@ -1,0 +1,47 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Quản lý Gallery (Ảnh hoạt động)</h1>
+</div>
+
+<div class="card" style="margin-bottom: 30px;">
+    <h3>Thêm ảnh mới vào Gallery</h3>
+    <form action="/ldt-panel/gallery/add" method="POST" enctype="multipart/form-data" style="margin-top: 15px; display: flex; gap: 15px;">
+        <input type="file" name="image" class="form-control" accept="image/*" required>
+        <button type="submit" class="btn btn-primary" style="white-space: nowrap;">Tải lên</button>
+    </form>
+    <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.9rem;">* Ảnh này sẽ hiển thị ở phần Full-width Gallery trên trang chủ.</p>
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Hình ảnh</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if(images && images.length > 0) { %>
+                <% images.forEach(img => { %>
+                    <tr>
+                        <td><%= img.id %></td>
+                        <td><img src="<%= img.image_url %>" alt="gallery" style="height: 60px; border-radius: 4px;"></td>
+                        <td><%= img.created_at %></td>
+                        <td>
+                            <a href="/ldt-panel/gallery/delete/<%= img.id %>" class="btn btn-danger" onclick="return confirm('Xóa ảnh này?')">Xóa</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="4" style="text-align: center;">Chưa có ảnh nào.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin-footer') %>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LDTShowtech</title>
+    <link rel="stylesheet" href="/css/ldt-panel.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">LDT Admin</div>
+        <ul class="nav-links">
+            <li><a href="/ldt-panel" class="<%= path === '/ldt-panel' ? 'active' : '' %>">Dashboard</a></li>
+            <li><a href="/ldt-panel/categories" class="<%= path.includes('/categories') ? 'active' : '' %>">Danh mục Dịch vụ</a></li>
+            <li><a href="/ldt-panel/services" class="<%= path.includes('/services') ? 'active' : '' %>">Quản lý Dịch vụ</a></li>
+            <li><a href="/ldt-panel/news" class="<%= path.includes('/news') ? 'active' : '' %>">Quản lý Tin tức</a></li>
+            <li><a href="/ldt-panel/about-slider" class="<%= path.includes('/about-slider') ? 'active' : '' %>">Slide Về Chúng Tôi</a></li>
+            <li><a href="/ldt-panel/gallery" class="<%= path.includes('/gallery') ? 'active' : '' %>">Gallery Hoạt Động</a></li>
+            <li><a href="/ldt-panel/videos" class="<%= path.includes('/videos') ? 'active' : '' %>">Video Hoạt Động</a></li>
+            <li><a href="/ldt-panel/contacts" class="<%= path.includes('/contacts') ? 'active' : '' %>">Quản lý Liên hệ</a></li>
+            <li><a href="/ldt-panel/seo-marketing" class="<%= path.includes('/seo-marketing') ? 'active' : '' %>">SEO - Marketing</a></li>
+            <li><a href="/ldt-panel/settings" class="<%= path.includes('/settings') ? 'active' : '' %>">Cài đặt Trang chủ</a></li>
+            <li><a href="/" target="_blank">Xem Website</a></li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="user-info">Chào, <%= user.username %></div>
+            <div style="display: flex; gap: 10px;">
+                <a href="/ldt-panel/change-password" class="logout-btn" style="background: #3b82f6;">Đổi mật khẩu</a>
+                <a href="/ldt-panel/logout" class="logout-btn">Đăng xuất</a>
+            </div>
+        </header>
+        <section class="content">

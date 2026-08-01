@@ -1,0 +1,53 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Sửa Dịch vụ</h1>
+    <a href="/ldt-panel/services" class="btn btn-primary" style="background-color: var(--text-muted);">Quay lại</a>
+</div>
+
+<div class="card">
+    <form action="/ldt-panel/services/edit/<%= service.id %>" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Tiêu đề dịch vụ</label>
+            <input type="text" name="title" class="form-control" value="<%= service.title %>" required>
+        </div>
+        <div class="form-group">
+            <label>Danh mục</label>
+            <select name="category" class="form-control" required>
+                <% if(typeof categories !== 'undefined' && categories.length > 0) { %>
+                    <% categories.forEach(cat => { %>
+                        <option value="<%= cat.name %>" <%= service.category === cat.name ? 'selected' : '' %>><%= cat.name %></option>
+                    <% }) %>
+                <% } else { %>
+                    <option value="<%= service.category %>" selected><%= service.category %></option>
+                <% } %>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Mô tả ngắn</label>
+            <textarea name="description" class="form-control" rows="3"><%= service.description %></textarea>
+        </div>
+        <div class="form-group">
+            <label>Nội dung chi tiết</label>
+            <textarea name="content" class="form-control" rows="8"><%= service.content %></textarea>
+        </div>
+        <div class="form-group">
+            <label>Hình ảnh đại diện</label>
+            <% if(service.image) { %>
+                <div style="margin-bottom: 10px;">
+                    <img src="<%= service.image %>" alt="current image" style="height: 100px; border-radius: 4px; display: block; margin-bottom: 5px;">
+                    <small>Ảnh hiện tại</small>
+                </div>
+            <% } %>
+            <input type="file" name="image" class="form-control" accept="image/*">
+            <small>Để trống nếu không muốn thay đổi ảnh</small>
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 20px;">
+            <input type="checkbox" name="is_featured" id="is_featured" value="1" style="width: 20px; height: 20px;" <%= service.is_featured ? 'checked' : '' %>>
+            <label for="is_featured" style="margin-bottom: 0; cursor: pointer;">Hiển thị ở mục Dịch vụ nổi bật (Trang chủ)</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Cập nhật dịch vụ</button>
+    </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

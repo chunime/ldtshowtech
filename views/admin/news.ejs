@@ -1,0 +1,42 @@
+<%- include('../partials/admin-header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Quản lý Tin tức & Nổi bật</h1>
+    <a href="/ldt-panel/news/add" class="btn btn-primary">Thêm Tin tức mới</a>
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Hình ảnh</th>
+                <th>Tiêu đề</th>
+                <th>Nổi bật</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% newsList.forEach(news => { %>
+                <tr>
+                    <td><%= news.id %></td>
+                    <td>
+                        <% if(news.image) { %>
+                            <img src="<%= news.image %>" alt="img" style="height: 50px; border-radius: 4px;">
+                        <% } else { %>
+                            <span>Không có ảnh</span>
+                        <% } %>
+                    </td>
+                    <td><%= news.title %></td>
+                    <td><%= news.is_highlight ? 'Có' : 'Không' %></td>
+                    <td>
+                        <a href="/ldt-panel/news/edit/<%= news.id %>" class="btn btn-primary" style="background: #10b981;">Sửa</a>
+                        <a href="/ldt-panel/news/delete/<%= news.id %>" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin-footer') %>

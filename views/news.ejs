@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+    <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 20px;">Tin tức & Nổi bật</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem;">Cập nhật những thông tin và dự án mới nhất</p>
+</div>
+
+<section class="section">
+    <div class="grid">
+        <% if (newsList.length > 0) { %>
+            <% newsList.forEach(news => { %>
+                <div class="glass-card" onclick="window.location.href='/news/<%= news.slug %>'">
+                    <% if(news.is_highlight) { %>
+                        <div style="position: absolute; top: 10px; right: 10px; background: var(--primary); color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; z-index: 2;">Nổi bật</div>
+                    <% } %>
+                    <% if(news.image) { %>
+                        <img src="<%= news.image %>" alt="<%= news.title %>">
+                    <% } else { %>
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80" alt="Placeholder">
+                    <% } %>
+                    <h3 style="margin-top: 10px;"><%= news.title %></h3>
+                    <p><%= news.summary %></p>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p style="text-align: center; grid-column: 1/-1;">Chưa có bài viết nào.</p>
+        <% } %>
+    </div>
+</section>
+
+<%- include('partials/footer') %>
